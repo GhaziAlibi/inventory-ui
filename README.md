@@ -26,6 +26,28 @@ the application's section of `inventory.md`. A platform page. Every other sectio
 One static binary (Rust) with the styles and fonts built in, on an empty base image. It runs as
 uid 1000 on a read-only filesystem.
 
+## Screenshots
+
+The fictional cluster `demo-1` with two applications, described by
+[`example/inventory.md`](example/inventory.md).
+
+**Overview:** one card per application, the platform, the sections of `inventory.md`.
+
+![Overview](example/screenshots/overview.png)
+
+**Application:** STAGING and PRODUCTION side by side, then the application's section of
+`inventory.md`.
+
+![Application page](example/screenshots/application.png)
+
+**Platform:** nodes, Flux, hosts, certificates and every namespace that belongs to no application.
+
+![Platform page](example/screenshots/platform.png)
+
+**Docs:** every section of `inventory.md`.
+
+![Docs page](example/screenshots/docs.png)
+
 ## Run it locally
 
 ```bash
