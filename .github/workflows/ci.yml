@@ -64,7 +64,7 @@ jobs:
         env:
           REPOSITORY: ${{ github.repository }}
         run: echo "name=ghcr.io/${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
-      - uses: ./.github/actions/publish-image
+      - uses: GhaziAlibi/actions/publish-image@4781aa09b41af63a3a3db530e984914ad909299b # v1.0.0
         with:
           image: ${{ steps.image.outputs.name }}
           context: .
