@@ -55,7 +55,8 @@ CI runs all three.
 
 A section is everything from its `## ` heading to the next one. The text in parentheses shows
 under the application's name. Raw HTML in the file shows as text. Unchecked `- [ ]` items are
-counted as open items. To check a file the way the server reads it:
+counted as open items. [`example/`](example) has a complete file and explains each part. To
+check a file the way the server reads it:
 
 ```bash
 inventory-ui check inventory.md
