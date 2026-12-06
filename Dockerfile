@@ -28,6 +28,9 @@ RUN touch src/main.rs src/lib.rs \
 FROM scratch
 
 COPY --from=build /inventory-ui /inventory-ui
+# The licenses of the program and of the fonts built into it
+COPY LICENSE /licenses/inventory-ui.txt
+COPY static/fonts/LICENSE-*.txt /licenses/
 
 ENV PORT=8080 \
     INVENTORY_PATH=/app/inventory.md

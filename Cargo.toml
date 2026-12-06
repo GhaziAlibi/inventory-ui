@@ -4,6 +4,7 @@ version = "1.0.0"
 edition = "2024"
 rust-version = "1.90"
 description = "Read-only web view of an inventory.md and the live state of a Kubernetes cluster"
+license = "MIT"
 publish = false
 
 [dependencies]

@@ -120,5 +120,7 @@ A missing CRD only marks that resource unknown.
 `tests/fixtures` holds the objects of a fictional cluster, `demo-1`, and an example
 `inventory.md`.
 
-The IBM Plex fonts in `static/fonts` are under the SIL Open Font License 1.1 (see the license
-files there).
+## License
+
+[MIT](LICENSE). The IBM Plex fonts in `static/fonts` are under the SIL Open Font License 1.1 (see
+the license files there). The image carries both in `/licenses`.
