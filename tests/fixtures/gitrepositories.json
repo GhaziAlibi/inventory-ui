@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "flux-system",
+        "namespace": "flux-system",
+        "creationTimestamp": "2026-11-28T13:36:32Z"
+      },
+      "spec": {
+        "url": "ssh://git@github.com/example/cluster-config",
+        "ref": {
+          "branch": "main"
+        },
+        "interval": "1m0s",
+        "suspend": null
+      },
+      "status": {
+        "artifact": {
+          "revision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+          "lastUpdateTime": "2026-12-05T21:36:31Z"
+        },
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T21:36:31Z",
+            "message": "stored artifact for revision 'main@sha1:b3f4db675344b564da4630451b72892d72e04fce'",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T21:36:31Z",
+            "message": "stored artifact for revision 'main@sha1:b3f4db675344b564da4630451b72892d72e04fce'",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "ArtifactInStorage"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-operator",
+        "namespace": "flux-system",
+        "creationTimestamp": "2026-11-28T14:01:01Z"
+      },
+      "spec": {
+        "url": "https://github.com/example/keeper-operator",
+        "ref": {
+          "tag": "v0.2.1"
+        },
+        "interval": "1h",
+        "suspend": null
+      },
+      "status": {
+        "artifact": {
+          "revision": "v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592",
+          "lastUpdateTime": "2026-12-02T12:09:08Z"
+        },
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-02T12:09:08Z",
+            "message": "stored artifact for revision 'v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592'",
+            "observedGeneration": 3,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-02T12:09:08Z",
+            "message": "stored artifact for revision 'v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592'",
+            "observedGeneration": 3,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "ArtifactInStorage"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[package]
+name = "inventory-ui"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.90"
+description = "Read-only web view of an inventory.md and the live state of a Kubernetes cluster"
+publish = false
+
+[dependencies]
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros", "net", "signal", "fs", "time", "sync"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider", "json", "blocking"] }
+# One crypto library, aws-lc, for TLS (with post-quantum key exchange), JWT and hashing. Mozilla's
+# roots are built in: the image has no CA store.
+rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std", "tls12"] }
+aws-lc-rs = "1"
+webpki-roots = "1"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+chrono = { version = "0.4.45", default-features = false, features = ["std", "clock"] }
+maud = "0.27.0"
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
+jsonwebtoken = { version = "12.0.0", default-features = false, features = ["aws_lc_rs"] }
+base64 = "0.23.1"
+regex = "1.13.2"
+unicode-normalization = "0.1.26"
+opentelemetry = "0.33.1"
+opentelemetry_sdk = { version = "0.33.1", features = ["rt-tokio"] }
+opentelemetry-otlp = { version = "0.33.1", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client"] }
+
+[dev-dependencies]
+tower = { version = "0.5.3", features = ["util"] }
+http-body-util = "0.1.5"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+# RSA key generation in the tests is slow without optimisation
+[profile.dev.package.aws-lc-rs]
+opt-level = 3
+[profile.dev.package.aws-lc-sys]
+opt-level = 3

@@ -1,0 +1,82 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "demo-1",
+        "labels": {
+          "beta.kubernetes.io/arch": "amd64",
+          "beta.kubernetes.io/instance-type": "k3s",
+          "beta.kubernetes.io/os": "linux",
+          "sandbox-deploy-job-dispatcher/result": "succeeded",
+          "sandbox-deploy.sandboxcontainers.io/default": "true",
+          "sandboxcontainers.io/sandbox-runtime": "true",
+          "kubernetes.io/arch": "amd64",
+          "kubernetes.io/hostname": "demo-1",
+          "kubernetes.io/os": "linux",
+          "node-role.kubernetes.io/control-plane": "true",
+          "node.kubernetes.io/instance-type": "k3s"
+        },
+        "creationTimestamp": "2026-11-28T13:20:45Z"
+      },
+      "status": {
+        "nodeInfo": {
+          "architecture": "amd64",
+          "bootID": "ba768f04-f49c-4e51-a997-973e80110b84",
+          "containerRuntimeVersion": "containerd://2.3.7-k3s1",
+          "kernelVersion": "7.0.0-44-generic",
+          "kubeProxyVersion": "",
+          "kubeletVersion": "v1.37.2+k3s1",
+          "machineID": "58a13b197c69bdaca36d344418b3bde1",
+          "operatingSystem": "linux",
+          "osImage": "Ubuntu 26.04.1 LTS",
+          "runningInUserNamespace": false,
+          "systemUUID": "00000000-0000-0000-0000-ac1f6bb286f6"
+        },
+        "capacity": {
+          "cpu": "8",
+          "ephemeral-storage": "469167685632",
+          "hugepages-1Gi": "0",
+          "hugepages-2Mi": "0",
+          "memory": "65727260Ki",
+          "pods": "110"
+        },
+        "conditions": [
+          {
+            "type": "MemoryPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientMemory",
+            "message": "kubelet has sufficient memory available"
+          },
+          {
+            "type": "DiskPressure",
+            "status": "False",
+            "reason": "KubeletHasNoDiskPressure",
+            "message": "kubelet has no disk pressure"
+          },
+          {
+            "type": "PIDPressure",
+            "status": "False",
+            "reason": "KubeletHasSufficientPID",
+            "message": "kubelet has sufficient PID available"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "KubeletReady",
+            "message": "kubelet is posting ready status"
+          }
+        ],
+        "addresses": [
+          {
+            "address": "192.0.2.10",
+            "type": "InternalIP"
+          },
+          {
+            "address": "demo-1",
+            "type": "Hostname"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "market-staging",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:16:57Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-configs"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./applications/market/staging",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "10m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:07:18Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:07:18Z",
+            "message": "Health check passed in 119.3603ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "flux-system",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T13:36:32Z"
+      },
+      "spec": {
+        "force": false,
+        "interval": "10m0s",
+        "path": "./clusters/demo-1",
+        "prune": true,
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        }
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:59Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "blog-production",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:01:45Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-configs"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./applications/blog/production",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "10m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:22Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:22Z",
+            "message": "Health check passed in 45.137918ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "sandbox",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T17:26:10Z"
+      },
+      "spec": {
+        "force": false,
+        "interval": "10m",
+        "path": "./platform/sandbox",
+        "prune": true,
+        "retryInterval": "2m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "25m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:06Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:06Z",
+            "message": "Health check passed in 30.425902ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "platform",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T13:40:47Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-secrets"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./platform",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "15m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:15Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 4,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:15Z",
+            "message": "Health check passed in 76.583886ms",
+            "observedGeneration": 4,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "platform-configs",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:54:14Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./platform-configs",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "5m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:47Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:47Z",
+            "message": "Health check passed in 17.918485ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "platform-secrets",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:54:14Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "keeper-operator"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./platform-secrets",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "5m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:07:04Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:07:04Z",
+            "message": "Health check passed in 32.539734ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-production",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:01:15Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-configs"
+          },
+          {
+            "name": "sandbox"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./applications/shop/production",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "15m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:09Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:09Z",
+            "message": "Health check passed in 92.381513ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-staging",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:07:16Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-configs"
+          },
+          {
+            "name": "sandbox"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./applications/shop/staging",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "15m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:07:09Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:07:09Z",
+            "message": "Health check passed in 87.626772ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-operator",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:01:01Z"
+      },
+      "spec": {
+        "force": false,
+        "images": [
+          {
+            "digest": "sha256:50d28b755375a3e39090b8b24b8a8670f88a1b897fabe4216fb8c6beb9f062a7",
+            "name": "ghcr.io/example/keeper-operator"
+          }
+        ],
+        "interval": "10m",
+        "path": "./config/default",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "keeper-operator"
+        },
+        "timeout": "5m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:06:32Z",
+            "message": "Applied revision: v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592",
+            "observedGeneration": 3,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:06:32Z",
+            "message": "Health check passed in 36.783181ms",
+            "observedGeneration": 3,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592",
+        "lastAttemptedRevision": "v0.2.1@sha1:9d8a43c22b08556eed5feefbd822651b57623592"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-staging",
+        "namespace": "flux-system",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T14:03:58Z"
+      },
+      "spec": {
+        "dependsOn": [
+          {
+            "name": "platform-configs"
+          }
+        ],
+        "force": false,
+        "interval": "10m",
+        "path": "./applications/keeper/staging",
+        "prune": true,
+        "retryInterval": "1m",
+        "sourceRef": {
+          "kind": "GitRepository",
+          "name": "flux-system"
+        },
+        "timeout": "10m",
+        "wait": true
+      },
+      "status": {
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-05T22:07:50Z",
+            "message": "Applied revision: main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+            "observedGeneration": 1,
+            "reason": "ReconciliationSucceeded",
+            "status": "True",
+            "type": "Ready"
+          },
+          {
+            "lastTransitionTime": "2026-12-05T22:07:49Z",
+            "message": "Health check passed in 88.503729ms",
+            "observedGeneration": 1,
+            "reason": "Succeeded",
+            "status": "True",
+            "type": "Healthy"
+          }
+        ],
+        "lastAppliedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce",
+        "lastAttemptedRevision": "main@sha1:b3f4db675344b564da4630451b72892d72e04fce"
+      }
+    }
+  ]
+}

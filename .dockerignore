@@ -1,0 +1,6 @@
+# The image needs only the crate
+*
+!Cargo.toml
+!Cargo.lock
+!src
+!static

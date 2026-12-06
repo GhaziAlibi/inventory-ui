@@ -1,0 +1,305 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "market-db",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "app.kubernetes.io/part-of": "market",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "instances": 1,
+        "imageName": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+        "plugins": [
+          {
+            "enabled": true,
+            "isWALArchiver": true,
+            "name": "barman-cloud.cloudnative-pg.io",
+            "parameters": {
+              "barmanObjectName": "backups"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Cluster in healthy state",
+        "readyInstances": 1,
+        "currentPrimary": "market-db-1",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "BootstrapCompleted",
+            "message": "Cluster has been bootstrapped"
+          },
+          {
+            "type": "ConsistentSystemID",
+            "status": "True",
+            "reason": "Unique",
+            "message": "A single, unique system ID was found across reporting instances."
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ClusterIsReady",
+            "message": "Cluster is Ready"
+          },
+          {
+            "type": "ContinuousArchiving",
+            "status": "True",
+            "reason": "ContinuousArchivingSuccess",
+            "message": "Continuous archiving is working"
+          },
+          {
+            "type": "LastBackupSucceeded",
+            "status": "True",
+            "reason": "LastBackupSucceeded",
+            "message": "Backup was successful"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/part-of": "shop",
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      },
+      "spec": {
+        "instances": 1,
+        "imageName": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+        "plugins": [
+          {
+            "enabled": true,
+            "isWALArchiver": true,
+            "name": "barman-cloud.cloudnative-pg.io",
+            "parameters": {
+              "barmanObjectName": "backups"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Cluster in healthy state",
+        "readyInstances": 1,
+        "currentPrimary": "shop-db-1",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "BootstrapCompleted",
+            "message": "Cluster has been bootstrapped"
+          },
+          {
+            "type": "ConsistentSystemID",
+            "status": "True",
+            "reason": "Unique",
+            "message": "A single, unique system ID was found across reporting instances."
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ClusterIsReady",
+            "message": "Cluster is Ready"
+          },
+          {
+            "type": "ContinuousArchiving",
+            "status": "True",
+            "reason": "ContinuousArchivingSuccess",
+            "message": "Continuous archiving is working"
+          },
+          {
+            "type": "LastBackupSucceeded",
+            "status": "True",
+            "reason": "LastBackupSucceeded",
+            "message": "Backup was successful"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/part-of": "shop",
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:23:56Z"
+      },
+      "spec": {
+        "instances": 1,
+        "imageName": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+        "plugins": [
+          {
+            "enabled": true,
+            "isWALArchiver": true,
+            "name": "barman-cloud.cloudnative-pg.io",
+            "parameters": {
+              "barmanObjectName": "backups"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Cluster in healthy state",
+        "readyInstances": 1,
+        "currentPrimary": "shop-db-1",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "BootstrapCompleted",
+            "message": "Cluster has been bootstrapped"
+          },
+          {
+            "type": "ConsistentSystemID",
+            "status": "True",
+            "reason": "Unique",
+            "message": "A single, unique system ID was found across reporting instances."
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ClusterIsReady",
+            "message": "Cluster is Ready"
+          },
+          {
+            "type": "ContinuousArchiving",
+            "status": "True",
+            "reason": "ContinuousArchivingSuccess",
+            "message": "Continuous archiving is working"
+          },
+          {
+            "type": "LastBackupSucceeded",
+            "status": "True",
+            "reason": "LastBackupSucceeded",
+            "message": "Backup was successful"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db-pitr",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T14:32:39Z"
+      },
+      "spec": {
+        "instances": 1,
+        "imageName": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+        "plugins": null
+      },
+      "status": {
+        "phase": "Cluster in healthy state",
+        "readyInstances": 1,
+        "currentPrimary": "shop-db-pitr-1",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "BootstrapCompleted",
+            "message": "Cluster has been bootstrapped"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ClusterIsReady",
+            "message": "Cluster is Ready"
+          },
+          {
+            "type": "ConsistentSystemID",
+            "status": "True",
+            "reason": "Unique",
+            "message": "A single, unique system ID was found across reporting instances."
+          },
+          {
+            "type": "ContinuousArchiving",
+            "status": "True",
+            "reason": "ContinuousArchivingSuccess",
+            "message": "Continuous archiving is working"
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-db",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "app.kubernetes.io/part-of": "keeper",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T14:04:09Z"
+      },
+      "spec": {
+        "instances": 1,
+        "imageName": "ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie",
+        "plugins": [
+          {
+            "enabled": true,
+            "isWALArchiver": true,
+            "name": "barman-cloud.cloudnative-pg.io",
+            "parameters": {
+              "barmanObjectName": "backups"
+            }
+          }
+        ]
+      },
+      "status": {
+        "phase": "Cluster in healthy state",
+        "readyInstances": 1,
+        "currentPrimary": "keeper-db-1",
+        "conditions": [
+          {
+            "type": "Initialized",
+            "status": "True",
+            "reason": "BootstrapCompleted",
+            "message": "Cluster has been bootstrapped"
+          },
+          {
+            "type": "Ready",
+            "status": "True",
+            "reason": "ClusterIsReady",
+            "message": "Cluster is Ready"
+          },
+          {
+            "type": "ConsistentSystemID",
+            "status": "True",
+            "reason": "Unique",
+            "message": "A single, unique system ID was found across reporting instances."
+          },
+          {
+            "type": "ContinuousArchiving",
+            "status": "True",
+            "reason": "ContinuousArchivingSuccess",
+            "message": "Continuous archiving is working"
+          },
+          {
+            "type": "LastBackupSucceeded",
+            "status": "True",
+            "reason": "LastBackupSucceeded",
+            "message": "Backup was successful"
+          }
+        ]
+      }
+    }
+  ]
+}

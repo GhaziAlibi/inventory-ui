@@ -1,0 +1,76 @@
+name: ci
+
+# Pull request: format, lints, tests and a dependency scan.
+# Push to main: the same, then build the image once, scan it, and push it to GHCR as
+# :sha-<commit> and :build-<run>. The repositories that run it build a derived image from that
+# digest with their own inventory.md.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CARGO_TERM_COLOR: always
+
+# Every third-party action is pinned to a full commit SHA. `${{ }}` expressions never go into a
+# `run:` script; they are passed through `env:` and read as "$VAR".
+jobs:
+  check:
+    name: Format, lints and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml names the toolchain; rustup installs it on first use
+      - run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      - name: Scan the dependencies
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: Cargo.lock
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+
+  publish:
+    name: Image
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - id: image
+        shell: bash
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: echo "name=ghcr.io/${REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/publish-image
+        with:
+          image: ${{ steps.image.outputs.name }}
+          context: .
+          version: build-${{ github.run_number }}
+          build-args: |
+            APP_VERSION=build-${{ github.run_number }}
+            APP_COMMIT=${{ github.sha }}
+          cache-scope: inventory-ui
+          token: ${{ secrets.GITHUB_TOKEN }}

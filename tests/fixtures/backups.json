@@ -1,0 +1,650 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "nightly-20261201201708",
+        "namespace": "market-staging",
+        "labels": {
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/immediateBackup": "true",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "30d9b1e9-224e-45b6-916e-a5e73035722a"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "market-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-01T20:17:39Z",
+        "stoppedAt": "2026-12-01T20:17:45Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261202030000",
+        "namespace": "market-staging",
+        "labels": {
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "30d9b1e9-224e-45b6-916e-a5e73035722a"
+          }
+        ],
+        "creationTimestamp": "2026-12-02T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "market-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-02T03:00:00Z",
+        "stoppedAt": "2026-12-02T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261203030000",
+        "namespace": "market-staging",
+        "labels": {
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "30d9b1e9-224e-45b6-916e-a5e73035722a"
+          }
+        ],
+        "creationTimestamp": "2026-12-03T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "market-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-03T03:00:00Z",
+        "stoppedAt": "2026-12-03T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261204030000",
+        "namespace": "market-staging",
+        "labels": {
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "30d9b1e9-224e-45b6-916e-a5e73035722a"
+          }
+        ],
+        "creationTimestamp": "2026-12-04T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "market-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-04T03:00:00Z",
+        "stoppedAt": "2026-12-04T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261205030000",
+        "namespace": "market-staging",
+        "labels": {
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "30d9b1e9-224e-45b6-916e-a5e73035722a"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "market-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-05T03:00:00Z",
+        "stoppedAt": "2026-12-05T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "initial-20261201",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T10:04:58Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-01T10:04:59Z",
+        "stoppedAt": "2026-12-01T10:05:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261201095807",
+        "namespace": "shop-production",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "true",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "4d2ce7c7-8bc7-46a8-9b32-149bc0a68fd5"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T09:58:07Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "failed",
+        "startedAt": null,
+        "stoppedAt": null,
+        "error": "requested plugin is not available: barman-cloud.cloudnative-pg.io",
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261202030000",
+        "namespace": "shop-production",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "4d2ce7c7-8bc7-46a8-9b32-149bc0a68fd5"
+          }
+        ],
+        "creationTimestamp": "2026-12-02T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-02T03:00:00Z",
+        "stoppedAt": "2026-12-02T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261203030000",
+        "namespace": "shop-production",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "4d2ce7c7-8bc7-46a8-9b32-149bc0a68fd5"
+          }
+        ],
+        "creationTimestamp": "2026-12-03T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-03T03:00:00Z",
+        "stoppedAt": "2026-12-03T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261204030000",
+        "namespace": "shop-production",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "4d2ce7c7-8bc7-46a8-9b32-149bc0a68fd5"
+          }
+        ],
+        "creationTimestamp": "2026-12-04T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-04T03:00:00Z",
+        "stoppedAt": "2026-12-04T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261205030000",
+        "namespace": "shop-production",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "4d2ce7c7-8bc7-46a8-9b32-149bc0a68fd5"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-05T03:00:00Z",
+        "stoppedAt": "2026-12-05T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "initial-20261201",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T10:04:58Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-01T10:04:59Z",
+        "stoppedAt": "2026-12-01T10:05:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261201095807",
+        "namespace": "shop-staging",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "true",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "b78a4ffa-6a82-4b2c-be81-d922ba1371c5"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T09:58:07Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "failed",
+        "startedAt": null,
+        "stoppedAt": null,
+        "error": "requested plugin is not available: barman-cloud.cloudnative-pg.io",
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261202030000",
+        "namespace": "shop-staging",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "b78a4ffa-6a82-4b2c-be81-d922ba1371c5"
+          }
+        ],
+        "creationTimestamp": "2026-12-02T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-02T03:00:00Z",
+        "stoppedAt": "2026-12-02T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261203030000",
+        "namespace": "shop-staging",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "b78a4ffa-6a82-4b2c-be81-d922ba1371c5"
+          }
+        ],
+        "creationTimestamp": "2026-12-03T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-03T03:00:00Z",
+        "stoppedAt": "2026-12-03T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261204030000",
+        "namespace": "shop-staging",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "b78a4ffa-6a82-4b2c-be81-d922ba1371c5"
+          }
+        ],
+        "creationTimestamp": "2026-12-04T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-04T03:00:00Z",
+        "stoppedAt": "2026-12-04T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261205030000",
+        "namespace": "shop-staging",
+        "labels": {
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/immediateBackup": "false",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "b78a4ffa-6a82-4b2c-be81-d922ba1371c5"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:00:00Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "shop-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-05T03:00:00Z",
+        "stoppedAt": "2026-12-05T03:00:04Z",
+        "error": null,
+        "method": "plugin"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly-20261205140410",
+        "namespace": "keeper-staging",
+        "labels": {
+          "cnpg.io/cluster": "keeper-db",
+          "cnpg.io/immediateBackup": "true",
+          "cnpg.io/scheduled-backup": "nightly"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "controller": true,
+            "kind": "ScheduledBackup",
+            "name": "nightly",
+            "uid": "69bc988c-7a07-4615-9168-c0d359a0305a"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T14:04:10Z"
+      },
+      "spec": {
+        "cluster": {
+          "name": "keeper-db"
+        },
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        }
+      },
+      "status": {
+        "phase": "completed",
+        "startedAt": "2026-12-05T14:04:40Z",
+        "stoppedAt": "2026-12-05T14:04:46Z",
+        "error": null,
+        "method": "plugin"
+      }
+    }
+  ]
+}

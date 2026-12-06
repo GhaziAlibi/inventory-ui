@@ -1,0 +1,2414 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "app-7db7dfb99b-hdclg",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/component": "app",
+          "app.kubernetes.io/name": "market",
+          "pod-template-hash": "7db7dfb99b"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "app-7db7dfb99b",
+            "uid": "f08997ec-8643-45b7-92ed-650c77b039bf"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T19:21:54Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-05T19:21:54Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/market-app@sha256:d19c9023c849c65c23a50c9cabd953754c85dccea90700692f9a2ba7bf1e8ce5",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-05T19:21:58Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "market-db-1",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/component": "database",
+          "app.kubernetes.io/instance": "market-db",
+          "app.kubernetes.io/managed-by": "cloudnative-pg",
+          "app.kubernetes.io/name": "postgresql",
+          "app.kubernetes.io/version": "18",
+          "cnpg.io/cluster": "market-db",
+          "cnpg.io/instanceName": "market-db-1",
+          "cnpg.io/instanceRole": "primary",
+          "cnpg.io/podRole": "instance",
+          "role": "primary"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Cluster",
+            "name": "market-db",
+            "uid": "3b2e0a01-8428-4d5b-b504-0301f727170f"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T20:17:17Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T20:17:17Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "postgres",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/postgresql@sha256:29ccdea6ff702e921c08d09eed7b076e763b65c7b4969ed540655478918fdc1d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T20:17:20Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "volume-backup-29940705-kfc9b",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/component": "volume-backup",
+          "app.kubernetes.io/name": "market",
+          "batch.kubernetes.io/controller-uid": "7d7ac3e7-47e5-41f9-aec4-a88125e2b83f",
+          "batch.kubernetes.io/job-name": "volume-backup-29940705",
+          "controller-uid": "7d7ac3e7-47e5-41f9-aec4-a88125e2b83f",
+          "job-name": "volume-backup-29940705"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "volume-backup-29940705",
+            "uid": "7d7ac3e7-47e5-41f9-aec4-a88125e2b83f"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:45:00Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-12-05T03:45:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "restic",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/restic/restic@sha256:3e755cdad2f729a0afb5ab077325dd282efa2a3d6e44d40b8bc1d53ec0dd153c",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://89c2d1d352e4aa5dd724f907343b1ced867a2b9ed3a3ce163a036ebad309acb9",
+                "exitCode": 0,
+                "finishedAt": "2026-12-05T03:45:12Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-05T03:45:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cert-manager-647bb797f9-jpszv",
+        "namespace": "cert-manager",
+        "labels": {
+          "app": "cert-manager",
+          "app.kubernetes.io/component": "controller",
+          "app.kubernetes.io/instance": "cert-manager",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "cert-manager",
+          "app.kubernetes.io/version": "v1.21.3",
+          "helm.sh/chart": "cert-manager-v1.21.3",
+          "pod-template-hash": "647bb797f9"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "cert-manager-647bb797f9",
+            "uid": "2c89229b-75c4-4b8c-a6b5-42379d3851d6"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T14:54:48Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T14:54:48Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "cert-manager-controller",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/jetstack/cert-manager-controller@sha256:ad4c0f1af398afe5dddd0d633ad6163a006eb19a3a0b53b5a49eac4f9e9dfc6c",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T14:54:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cert-manager-cainjector-557444dc8d-r45hx",
+        "namespace": "cert-manager",
+        "labels": {
+          "app": "cainjector",
+          "app.kubernetes.io/component": "cainjector",
+          "app.kubernetes.io/instance": "cert-manager",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "cainjector",
+          "app.kubernetes.io/version": "v1.21.3",
+          "helm.sh/chart": "cert-manager-v1.21.3",
+          "pod-template-hash": "557444dc8d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "cert-manager-cainjector-557444dc8d",
+            "uid": "7a423a39-d843-42da-bd06-3d8c8b9743e1"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T14:54:48Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T14:54:48Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "cert-manager-cainjector",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/jetstack/cert-manager-cainjector@sha256:94ff6b60fafbfecd7b03edb2e6ed4322109ff3bf0dec76ad1d4b225eb4639034",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T14:54:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cert-manager-webhook-bf7f8b575-r6lnq",
+        "namespace": "cert-manager",
+        "labels": {
+          "app": "webhook",
+          "app.kubernetes.io/component": "webhook",
+          "app.kubernetes.io/instance": "cert-manager",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "webhook",
+          "app.kubernetes.io/version": "v1.21.3",
+          "helm.sh/chart": "cert-manager-v1.21.3",
+          "pod-template-hash": "bf7f8b575"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "cert-manager-webhook-bf7f8b575",
+            "uid": "e8d984c8-1ed8-44b0-955e-32f3637b303d"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T14:54:48Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T14:54:48Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "cert-manager-webhook",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/jetstack/cert-manager-webhook@sha256:2f1ae433d7564dd3646c8f84fb6807b496b218c46d20f0d100d5b3eff12cb6de",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T14:54:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "cloudnative-pg-6bcc948944-f4n42",
+        "namespace": "cnpg-system",
+        "labels": {
+          "app.kubernetes.io/instance": "cloudnative-pg",
+          "app.kubernetes.io/name": "cloudnative-pg",
+          "pod-template-hash": "6bcc948944"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "cloudnative-pg-6bcc948944",
+            "uid": "92a0d0e6-96c6-4faa-8266-aad554045aee"
+          }
+        ],
+        "creationTimestamp": "2026-11-29T21:07:48Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-29T21:07:48Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/cloudnative-pg@sha256:770dd46e35615a2140d6cee14990ce1a36dee373c2f4033cbe6d975f7639cfe2",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-29T21:07:53Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "plugin-barman-cloud-67b689cb94-hqdg5",
+        "namespace": "cnpg-system",
+        "labels": {
+          "app.kubernetes.io/instance": "plugin-barman-cloud",
+          "app.kubernetes.io/name": "plugin-barman-cloud",
+          "pod-template-hash": "67b689cb94"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "plugin-barman-cloud-67b689cb94",
+            "uid": "d85afa04-5a2c-4780-847a-c4564d2754c8"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T09:57:39Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T09:57:39Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "barman-cloud",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/plugin-barman-cloud@sha256:12babeab04b7cbbcbd9f438c792783622b4e4c9e9d82e3843c75547cd5d85d1b",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T09:57:42Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-dns-7d68bdbb8b-fjr4q",
+        "namespace": "external-dns",
+        "labels": {
+          "app.kubernetes.io/instance": "external-dns",
+          "app.kubernetes.io/name": "external-dns",
+          "pod-template-hash": "7d68bdbb8b"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "external-dns-7d68bdbb8b",
+            "uid": "e7d1b219-4963-4fe0-b4eb-cb6c847907cc"
+          }
+        ],
+        "creationTimestamp": "2026-11-29T21:07:46Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-29T21:07:46Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "external-dns",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "registry.k8s.io/external-dns/external-dns@sha256:650d88efa7e86c32805a021eba495ddc5ef338f7a6ade5bbae55402fe841f20d",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-29T21:07:47Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-controller-65b6868577-qrhw4",
+        "namespace": "flux-system",
+        "labels": {
+          "app": "helm-controller",
+          "app.kubernetes.io/component": "helm-controller",
+          "app.kubernetes.io/instance": "flux-system",
+          "app.kubernetes.io/part-of": "flux",
+          "app.kubernetes.io/version": "v2.10.1",
+          "pod-template-hash": "65b6868577"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "helm-controller-65b6868577",
+            "uid": "89ed1445-e4ab-4e98-9b9d-84cf00dbd25d"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:36:28Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:36:28Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/fluxcd/helm-controller@sha256:52094122b9d368431067e40d334612ee854ebd4498a6232e64af3c0f32e6c550",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:36:33Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kustomize-controller-b4f498c65-v648r",
+        "namespace": "flux-system",
+        "labels": {
+          "app": "kustomize-controller",
+          "app.kubernetes.io/component": "kustomize-controller",
+          "app.kubernetes.io/instance": "flux-system",
+          "app.kubernetes.io/part-of": "flux",
+          "app.kubernetes.io/version": "v2.10.1",
+          "pod-template-hash": "b4f498c65"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "kustomize-controller-b4f498c65",
+            "uid": "187c2717-c12d-4b1f-926d-9ae9ba6c87db"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T15:57:35Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T15:57:35Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/fluxcd/kustomize-controller@sha256:f91f44d4937f9270b7d501f1853e8528273da4e5d1149137cb53f5a0ed97af2d",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T15:57:36Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "notification-controller-78769f74b5-k8rxw",
+        "namespace": "flux-system",
+        "labels": {
+          "app": "notification-controller",
+          "app.kubernetes.io/component": "notification-controller",
+          "app.kubernetes.io/instance": "flux-system",
+          "app.kubernetes.io/part-of": "flux",
+          "app.kubernetes.io/version": "v2.10.1",
+          "pod-template-hash": "78769f74b5"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "notification-controller-78769f74b5",
+            "uid": "dddd5318-6253-4781-a7ca-343f6d640299"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:36:28Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:36:28Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/fluxcd/notification-controller@sha256:c495a191280c015ecc41235dc02aa7b60d296e21df8b07d053b14e24532d36af",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:36:33Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "source-controller-56d969fcf9-6clmj",
+        "namespace": "flux-system",
+        "labels": {
+          "app": "source-controller",
+          "app.kubernetes.io/component": "source-controller",
+          "app.kubernetes.io/instance": "flux-system",
+          "app.kubernetes.io/part-of": "flux",
+          "app.kubernetes.io/version": "v2.10.1",
+          "pod-template-hash": "56d969fcf9"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "source-controller-56d969fcf9",
+            "uid": "8984c13a-0255-46d3-98fa-0975df820492"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:36:28Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:36:28Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/fluxcd/source-controller@sha256:ae78c07c85d04b4ba921d75656b760dec0b3af6426a72452ad41059d7c440e57",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:36:37Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "database-backup-29941575-gbspt",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/component": "database-backup",
+          "app.kubernetes.io/name": "blog",
+          "batch.kubernetes.io/controller-uid": "f3803c03-ad55-42d6-9b2e-6e4b8b5fc980",
+          "batch.kubernetes.io/job-name": "database-backup-29941575",
+          "controller-uid": "f3803c03-ad55-42d6-9b2e-6e4b8b5fc980",
+          "job-name": "database-backup-29941575"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "database-backup-29941575",
+            "uid": "f3803c03-ad55-42d6-9b2e-6e4b8b5fc980"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T18:15:00Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-12-05T18:15:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "restic",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/restic/restic@sha256:3e755cdad2f729a0afb5ab077325dd282efa2a3d6e44d40b8bc1d53ec0dd153c",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://69e63874bb2e93f4ea9bf67f2b52c6ea0d94e7974e7695f90b25c8e500baf7ed",
+                "exitCode": 0,
+                "finishedAt": "2026-12-05T18:15:17Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-05T18:15:02Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "blog-65cbb96556-zb24v",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/component": "blog",
+          "app.kubernetes.io/name": "blog",
+          "pod-template-hash": "65cbb96556"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "blog-65cbb96556",
+            "uid": "658075b4-2595-446b-970c-2f194bf78635"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T18:01:56Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T18:02:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "blog",
+            "ready": true,
+            "restartCount": 6,
+            "imageID": "docker.io/example/blog@sha256:9b012c4a3534956c79f18c047aa56ae25f63c5a904abc7ecb3e0d29f021abec1",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T18:08:52Z"
+              }
+            },
+            "lastState": {
+              "terminated": {
+                "containerID": "containerd://24dab22ff084cff072d74b517dffb9d051fe5a7759cf2c80313bd096fe5a239e",
+                "exitCode": 2,
+                "finishedAt": "2026-12-01T18:06:02Z",
+                "reason": "Error",
+                "startedAt": "2026-12-01T18:06:01Z"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "blog-mysql-0",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/component": "mysql",
+          "app.kubernetes.io/name": "blog",
+          "apps.kubernetes.io/pod-index": "0",
+          "controller-revision-hash": "blog-mysql-798866cf84",
+          "statefulset.kubernetes.io/pod-name": "blog-mysql-0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "blog-mysql",
+            "uid": "e8097ec2-707d-4254-9332-4be72d059dd2"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T18:08:17Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T18:08:21Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "mysql",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/library/mysql@sha256:a65bda56274c33429e22b29a4fb6625528a73feb12c88b6f6e4b3f628b927e3c",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T18:08:22Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "volume-backup-29940705-j62rf",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/component": "volume-backup",
+          "app.kubernetes.io/name": "blog",
+          "batch.kubernetes.io/controller-uid": "ee8212f7-a980-486f-98b4-be2271d7e6e2",
+          "batch.kubernetes.io/job-name": "volume-backup-29940705",
+          "controller-uid": "ee8212f7-a980-486f-98b4-be2271d7e6e2",
+          "job-name": "volume-backup-29940705"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "volume-backup-29940705",
+            "uid": "ee8212f7-a980-486f-98b4-be2271d7e6e2"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:45:00Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-12-05T03:45:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "restic",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/restic/restic@sha256:3e755cdad2f729a0afb5ab077325dd282efa2a3d6e44d40b8bc1d53ec0dd153c",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://e69827ab2ded272073f90d4ef06a7a79906b91a6616a7df818e6789eddb30e0f",
+                "exitCode": 0,
+                "finishedAt": "2026-12-05T03:45:12Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-05T03:45:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "edge-firewall-c8zkx",
+        "namespace": "kube-system",
+        "labels": {
+          "app.kubernetes.io/name": "edge-firewall",
+          "controller-revision-hash": "57ccd94bb5",
+          "pod-template-generation": "2"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "edge-firewall",
+            "uid": "ab03b948-d643-40d6-92fa-20e5c9198b80"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T12:13:26Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T12:13:26Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "pause",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/mirrored-pause@sha256:139924b71801af54e63903e8220c0eadfad541b14360a5540538564412f17cb8",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T12:13:27Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "coredns-577d995dff-khhz7",
+        "namespace": "kube-system",
+        "labels": {
+          "k8s-app": "kube-dns",
+          "pod-template-hash": "577d995dff"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "coredns-577d995dff",
+            "uid": "5db6b5d4-babd-44b4-9632-9a2c54f6332a"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:51Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:20:51Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "coredns",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/mirrored-coredns-coredns@sha256:5c8d51451177299797e061545185d02c86c847fc9030cdf0e61c41088ebd6124",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:20:59Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-gateway-api-crd-gxfmh",
+        "namespace": "kube-system",
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "732f5599-6e33-4434-8611-bc63c7ce49fd",
+          "batch.kubernetes.io/job-name": "helm-install-gateway-api-crd",
+          "controller-uid": "732f5599-6e33-4434-8611-bc63c7ce49fd",
+          "helmcharts.helm.cattle.io/chart": "gateway-api-crd",
+          "job-name": "helm-install-gateway-api-crd"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "helm-install-gateway-api-crd",
+            "uid": "732f5599-6e33-4434-8611-bc63c7ce49fd"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:51Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-11-28T13:20:51Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "helm",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/klipper-helm@sha256:c609b4b452f3b7a52113e3e7225b04a5561ad4a4828d157cb4f27aa6e38fb94f",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://949ae97721d99cc0a088dee93e25cb6707cd5b4dd620c5a6e58e680d7366bcf7",
+                "exitCode": 0,
+                "finishedAt": "2026-11-28T13:20:59Z",
+                "message": "Installing helm chart\n",
+                "reason": "Completed",
+                "startedAt": "2026-11-28T13:20:57Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik-crd-lwxb2",
+        "namespace": "kube-system",
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "41e120f2-e2c4-4f2f-a2ab-3e71bbf29228",
+          "batch.kubernetes.io/job-name": "helm-install-traefik-crd",
+          "controller-uid": "41e120f2-e2c4-4f2f-a2ab-3e71bbf29228",
+          "helmcharts.helm.cattle.io/chart": "traefik-crd",
+          "job-name": "helm-install-traefik-crd"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "helm-install-traefik-crd",
+            "uid": "41e120f2-e2c4-4f2f-a2ab-3e71bbf29228"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:51Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-11-28T13:20:51Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "helm",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/klipper-helm@sha256:c609b4b452f3b7a52113e3e7225b04a5561ad4a4828d157cb4f27aa6e38fb94f",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://529d54d7c1a669d4fe93bb4b4c531b3ec245c0e01f5040a66ddcdcd6f817152e",
+                "exitCode": 0,
+                "finishedAt": "2026-11-28T13:20:58Z",
+                "message": "Installing helm chart\n",
+                "reason": "Completed",
+                "startedAt": "2026-11-28T13:20:57Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik-zwks9",
+        "namespace": "kube-system",
+        "labels": {
+          "batch.kubernetes.io/controller-uid": "ed036c20-b6c4-4d20-b5fe-97de2e3a3475",
+          "batch.kubernetes.io/job-name": "helm-install-traefik",
+          "controller-uid": "ed036c20-b6c4-4d20-b5fe-97de2e3a3475",
+          "helmcharts.helm.cattle.io/chart": "traefik",
+          "job-name": "helm-install-traefik"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "helm-install-traefik",
+            "uid": "ed036c20-b6c4-4d20-b5fe-97de2e3a3475"
+          }
+        ],
+        "creationTimestamp": "2026-11-29T23:18:32Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-11-29T23:18:32Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "helm",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/klipper-helm@sha256:c609b4b452f3b7a52113e3e7225b04a5561ad4a4828d157cb4f27aa6e38fb94f",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://f3e453da729390d52b7719899cd903efc4ff593a53fe127299b27055fa2308a5",
+                "exitCode": 0,
+                "finishedAt": "2026-11-29T23:18:34Z",
+                "message": "Upgrading helm chart\n",
+                "reason": "Completed",
+                "startedAt": "2026-11-29T23:18:32Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "local-path-provisioner-56c6584955-ftt57",
+        "namespace": "kube-system",
+        "labels": {
+          "app": "local-path-provisioner",
+          "pod-template-hash": "56c6584955"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "local-path-provisioner-56c6584955",
+            "uid": "a7f29fdc-ff18-412d-8c90-d75625d4b651"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:51Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:20:51Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "local-path-provisioner",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/local-path-provisioner@sha256:ee692c0b85219932a53d63af807e6112b006fc4e8031a3976ec155cee60c54e0",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:20:56Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "metrics-server-778c4649b4-9c9mq",
+        "namespace": "kube-system",
+        "labels": {
+          "k8s-app": "metrics-server",
+          "pod-template-hash": "778c4649b4"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "metrics-server-778c4649b4",
+            "uid": "f46df380-2030-499c-865c-5398cb4de245"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:51Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T13:20:51Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "metrics-server",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/mirrored-metrics-server@sha256:7947f4e251e3dffc99001f4f95a7044f9351af3d7d99bf96c3a389b44a22edcb",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T13:20:57Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "node-sysctl-dxj4v",
+        "namespace": "kube-system",
+        "labels": {
+          "app.kubernetes.io/name": "node-sysctl",
+          "controller-revision-hash": "78944977f5",
+          "pod-template-generation": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "node-sysctl",
+            "uid": "2a48f4ab-735a-4759-9598-bc4a45627ae4"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T00:22:55Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T00:22:55Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "pause",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/mirrored-pause@sha256:139924b71801af54e63903e8220c0eadfad541b14360a5540538564412f17cb8",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T00:22:56Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "svclb-traefik-94415c4b-bn875",
+        "namespace": "kube-system",
+        "labels": {
+          "app": "svclb-traefik-94415c4b",
+          "controller-revision-hash": "f4f9dbbc5",
+          "pod-template-generation": "2",
+          "svccontroller.k3s.cattle.io/svcname": "traefik",
+          "svccontroller.k3s.cattle.io/svcnamespace": "kube-system"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "svclb-traefik-94415c4b",
+            "uid": "10c96e38-dab8-407e-bbb8-0f3ca702f937"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T14:54:47Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-28T14:54:47Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "lb-tcp-443",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/klipper-lb@sha256:72925863f73011fa5dba314e424f17b647053b5b64083ecfd7a98a9cad4e7ccf",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T14:54:48Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "lb-tcp-80",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/klipper-lb@sha256:72925863f73011fa5dba314e424f17b647053b5b64083ecfd7a98a9cad4e7ccf",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-28T14:54:48Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "traefik-5bf894c845-b7qn4",
+        "namespace": "kube-system",
+        "labels": {
+          "app.kubernetes.io/instance": "traefik-kube-system",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "traefik",
+          "helm.sh/chart": "traefik-41.6.101_up41.6.1",
+          "pod-template-hash": "5bf894c845"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "traefik-5bf894c845",
+            "uid": "d5408417-1404-4182-81fb-8a19b5409534"
+          }
+        ],
+        "creationTimestamp": "2026-11-29T23:18:34Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-29T23:18:34Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "traefik",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/rancher/mirrored-library-traefik@sha256:617ee4befb95bdd141f2841522c683dc78d6c8701eff5b1517a53e4f6abc297b",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-29T23:18:35Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "alertmanager-kps-alertmanager-0",
+        "namespace": "monitoring",
+        "labels": {
+          "alertmanager": "kps-alertmanager",
+          "app.kubernetes.io/instance": "kps-alertmanager",
+          "app.kubernetes.io/managed-by": "prometheus-operator",
+          "app.kubernetes.io/name": "alertmanager",
+          "app.kubernetes.io/version": "0.35.0",
+          "apps.kubernetes.io/pod-index": "0",
+          "controller-revision-hash": "alertmanager-kps-alertmanager-648f65db77",
+          "statefulset.kubernetes.io/pod-name": "alertmanager-kps-alertmanager-0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "alertmanager-kps-alertmanager",
+            "uid": "bdd95024-107d-4dc7-85bb-28daa1663e24"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T11:15:12Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T11:15:12Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "alertmanager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus/alertmanager@sha256:2975ead08265c86f865e3559eec91b45604a92595fb04c8c24c9820c80bfdc46",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T11:15:13Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "config-reloader",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:361397e6e0813a149658e6374cce83319c1a418eb6637bcf7387ee5880d8aa31",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T11:15:13Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "alloy-cj28n",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "alloy",
+          "app.kubernetes.io/name": "alloy",
+          "controller-revision-hash": "68695fd49d",
+          "pod-template-generation": "1"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "alloy",
+            "uid": "ab75aac9-fc71-4076-8128-f9767350e69d"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T00:22:55Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T00:22:55Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "alloy",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/grafana/alloy@sha256:5f201b97d8bc4a1b42cb74ea5f9359464940db2ed4998947a3af8ff995e13d0b",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T00:22:56Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "config-reloader",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:1a4364a7e19a738e1e69a669c9326a391477c6e7228de34517fee5f0b9f69659",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T00:22:56Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "grafana-58d7cf6c6b-qh6v4",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "kube-prometheus-stack",
+          "app.kubernetes.io/name": "grafana",
+          "app.kubernetes.io/version": "13.3.1",
+          "pod-template-hash": "58d7cf6c6b"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "grafana-58d7cf6c6b",
+            "uid": "cd3f2bf3-e83e-48b8-bffd-99326fad97de"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:22Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:26Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "grafana",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/grafana/grafana@sha256:4efe2d2ac8aef30584a4eaf5124eccc9bb7e7aac45c8cbf79d6a7caac87c1ea1",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:57Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "grafana-sc-dashboard",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:58984970a795452faa7e96f2bad8a8533df0f5e8bc298be9daed7ccec7a6a211",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:33Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "grafana-sc-datasources",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/kiwigrid/k8s-sidecar@sha256:58984970a795452faa7e96f2bad8a8533df0f5e8bc298be9daed7ccec7a6a211",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:33Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kps-operator-748bd7ff7f-nz4s5",
+        "namespace": "monitoring",
+        "labels": {
+          "app": "kube-prometheus-stack-operator",
+          "app.kubernetes.io/component": "prometheus-operator",
+          "app.kubernetes.io/instance": "kube-prometheus-stack",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "kube-prometheus-stack-prometheus-operator",
+          "app.kubernetes.io/part-of": "kube-prometheus-stack",
+          "heritage": "Helm",
+          "pod-template-hash": "748bd7ff7f",
+          "release": "kube-prometheus-stack"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "kps-operator-748bd7ff7f",
+            "uid": "5fc7b2fe-28d1-4493-8f36-98567a1508b7"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:22Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:22Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "kube-prometheus-stack",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus-operator/prometheus-operator@sha256:ccbb9b4b1b3de893a59ab1f9816ff626891b1b1bfceb95572ceb0bc642b72b8b",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:25Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-prometheus-stack-kube-state-metrics-645c589fb6-v2lwv",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/component": "metrics",
+          "app.kubernetes.io/instance": "kube-prometheus-stack",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "kube-state-metrics",
+          "app.kubernetes.io/part-of": "kube-state-metrics",
+          "app.kubernetes.io/version": "2.20.0",
+          "pod-template-hash": "645c589fb6",
+          "release": "kube-prometheus-stack"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "kube-prometheus-stack-kube-state-metrics-645c589fb6",
+            "uid": "6ea5cfdc-cf29-4aa7-ad64-d7fb0ca3b180"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:22Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:22Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "kube-state-metrics",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "registry.k8s.io/kube-state-metrics/kube-state-metrics@sha256:400fd76964010103e65871cb35854e80eda1f920ab5fe581637ea390425a9d4c",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:25Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-prometheus-stack-prometheus-node-exporter-p8zjd",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/component": "metrics",
+          "app.kubernetes.io/instance": "kube-prometheus-stack",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "prometheus-node-exporter",
+          "app.kubernetes.io/part-of": "prometheus-node-exporter",
+          "app.kubernetes.io/version": "1.12.1",
+          "controller-revision-hash": "64b64dd69",
+          "jobLabel": "node-exporter",
+          "pod-template-generation": "1",
+          "release": "kube-prometheus-stack"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "DaemonSet",
+            "name": "kube-prometheus-stack-prometheus-node-exporter",
+            "uid": "81dad36b-1f1e-43d4-9617-a645b1e03f1c"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:22Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:22Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "node-exporter",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus/node-exporter@sha256:3d8050a38f7a32d4fd5914f9d8de97aa2d3d8b6186fe17afdce6317a19a0a6e0",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:24Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "loki-0",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/component": "single-binary",
+          "app.kubernetes.io/instance": "loki",
+          "app.kubernetes.io/name": "loki",
+          "app.kubernetes.io/part-of": "memberlist",
+          "apps.kubernetes.io/pod-index": "0",
+          "controller-revision-hash": "loki-54f9764f54",
+          "statefulset.kubernetes.io/pod-name": "loki-0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "loki",
+            "uid": "e57f93cf-68f6-44a6-9028-3679eb2327a9"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:04Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:10Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "loki",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/grafana/loki@sha256:355c4a8895abfee89197e1c0f99b2706ed8f37a668edd3ef6136269f581c02be",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:14Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "loki-sc-rules",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/kiwigrid/k8s-sidecar@sha256:14b121a4c71fc8ecd07a8e32c5f0e3e12dc0837a9824cb9b9f94d6ada61229f5",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:18Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "prometheus-kps-prometheus-0",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "kps-prometheus",
+          "app.kubernetes.io/managed-by": "prometheus-operator",
+          "app.kubernetes.io/name": "prometheus",
+          "app.kubernetes.io/version": "3.16.0-distroless",
+          "apps.kubernetes.io/pod-index": "0",
+          "controller-revision-hash": "prometheus-kps-prometheus-66f55947d5",
+          "operator.prometheus.io/name": "kps-prometheus",
+          "operator.prometheus.io/shard": "0",
+          "prometheus": "kps-prometheus",
+          "statefulset.kubernetes.io/pod-name": "prometheus-kps-prometheus-0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "prometheus-kps-prometheus",
+            "uid": "26cedbf2-4e0c-441e-b46e-608f327abf17"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:25Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:57:30Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "config-reloader",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus-operator/prometheus-config-reloader@sha256:361397e6e0813a149658e6374cce83319c1a418eb6637bcf7387ee5880d8aa31",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:38Z"
+              }
+            },
+            "lastState": {}
+          },
+          {
+            "name": "prometheus",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "quay.io/prometheus/prometheus@sha256:883328e83e519be3203354ff06d0fcec45d6b29728f14eabdee24ccedb6082a0",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:57:38Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "tempo-0",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "tempo",
+          "app.kubernetes.io/name": "tempo",
+          "apps.kubernetes.io/pod-index": "0",
+          "controller-revision-hash": "tempo-7789b558d8",
+          "statefulset.kubernetes.io/pod-name": "tempo-0"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "StatefulSet",
+            "name": "tempo",
+            "uid": "c235d93b-c5e2-44f4-8817-91b3b0c57cb2"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:58:34Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T21:58:37Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "tempo",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "docker.io/grafana/tempo@sha256:bfc523929c04d0263658f9a3f88bdd40c524006a8fe4bcf182165a1b1a159214",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T21:58:41Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "app-6896655cc8-b4cqd",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/component": "app",
+          "app.kubernetes.io/name": "shop",
+          "pod-template-hash": "6896655cc8"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "app-6896655cc8",
+            "uid": "30e0a895-36d1-49f3-9833-3538d0f8a3d3"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T20:47:34Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-05T20:47:34Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/shop-app@sha256:d42bc5703b6a0429ebc34ce201f7ae23c8ff50450a81d1f79da58ad95bb9d890",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-05T20:47:36Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "runner-59b66dd657-nwgf8",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/component": "runner",
+          "app.kubernetes.io/name": "shop",
+          "pod-template-hash": "59b66dd657"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "runner-59b66dd657",
+            "uid": "496a64e2-46ff-4f30-84d6-20d578c0d533"
+          }
+        ],
+        "creationTimestamp": "2026-12-02T16:27:21Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-02T16:27:21Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "runner",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/shop-runner@sha256:08e80c118ba9eb5adf4ba2bf808e8225b39da7be099024c7726b8fc0906f460a",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T16:32:20Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup-29940690-nkjld",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/component": "keys-backup",
+          "app.kubernetes.io/name": "shop",
+          "batch.kubernetes.io/controller-uid": "f0c7674c-54df-44c5-a422-7ca0bf72c4cb",
+          "batch.kubernetes.io/job-name": "keys-backup-29940690",
+          "controller-uid": "f0c7674c-54df-44c5-a422-7ca0bf72c4cb",
+          "job-name": "keys-backup-29940690"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "keys-backup-29940690",
+            "uid": "f0c7674c-54df-44c5-a422-7ca0bf72c4cb"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:30:00Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-12-05T03:30:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "rclone",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/rclone/rclone@sha256:d6212505f7d0bc9883735e8b8b532cd36b56f6a1fc66970dafb72e926bdf7773",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://56bf23e0b7fe268319eea261a5711e62513d44b97d9fed4dc2f04c12b7cd1ddc",
+                "exitCode": 0,
+                "finishedAt": "2026-12-05T03:30:01Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-05T03:30:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db-1",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/component": "database",
+          "app.kubernetes.io/instance": "shop-db",
+          "app.kubernetes.io/managed-by": "cloudnative-pg",
+          "app.kubernetes.io/name": "postgresql",
+          "app.kubernetes.io/version": "18",
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/instanceName": "shop-db-1",
+          "cnpg.io/instanceRole": "primary",
+          "cnpg.io/podRole": "instance",
+          "role": "primary"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Cluster",
+            "name": "shop-db",
+            "uid": "eed2af9f-d376-4132-81c1-5bb1f35c5b39"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T10:01:11Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T10:01:11Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "postgres",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/postgresql@sha256:29ccdea6ff702e921c08d09eed7b076e763b65c7b4969ed540655478918fdc1d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T10:01:24Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "app-744d7cd79-2w57h",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "app",
+          "app.kubernetes.io/name": "shop",
+          "pod-template-hash": "744d7cd79"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "app-744d7cd79",
+            "uid": "a20aaba3-38cf-4fe4-92a6-0b7539716087"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T20:06:45Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-05T20:06:46Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "app",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/shop-app@sha256:d42bc5703b6a0429ebc34ce201f7ae23c8ff50450a81d1f79da58ad95bb9d890",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-05T20:07:04Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "runner-599955b55-vmpm2",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "runner",
+          "app.kubernetes.io/name": "shop",
+          "pod-template-hash": "599955b55"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "runner-599955b55",
+            "uid": "fb0feac6-5a43-41b6-af8f-9b5c7802b976"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T23:11:24Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-11-30T23:11:24Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "runner",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/shop-runner@sha256:08e80c118ba9eb5adf4ba2bf808e8225b39da7be099024c7726b8fc0906f460a",
+            "state": {
+              "running": {
+                "startedAt": "2026-11-30T23:14:51Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup-29940690-rgbxb",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "keys-backup",
+          "app.kubernetes.io/name": "shop",
+          "batch.kubernetes.io/controller-uid": "01efc329-0da8-4877-8091-d985bfc67c35",
+          "batch.kubernetes.io/job-name": "keys-backup-29940690",
+          "controller-uid": "01efc329-0da8-4877-8091-d985bfc67c35",
+          "job-name": "keys-backup-29940690"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Job",
+            "name": "keys-backup-29940690",
+            "uid": "01efc329-0da8-4877-8091-d985bfc67c35"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:30:00Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Succeeded",
+        "startTime": "2026-12-05T03:30:00Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "rclone",
+            "ready": false,
+            "restartCount": 0,
+            "imageID": "docker.io/rclone/rclone@sha256:d6212505f7d0bc9883735e8b8b532cd36b56f6a1fc66970dafb72e926bdf7773",
+            "state": {
+              "terminated": {
+                "containerID": "containerd://353bd3ee5f2897c7d9d389923169ca7f2f12906cb75d8c6b7769ee093bd8c3d7",
+                "exitCode": 0,
+                "finishedAt": "2026-12-05T03:30:00Z",
+                "reason": "Completed",
+                "startedAt": "2026-12-05T03:30:00Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db-1",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "database",
+          "app.kubernetes.io/instance": "shop-db",
+          "app.kubernetes.io/managed-by": "cloudnative-pg",
+          "app.kubernetes.io/name": "postgresql",
+          "app.kubernetes.io/version": "18",
+          "cnpg.io/cluster": "shop-db",
+          "cnpg.io/instanceName": "shop-db-1",
+          "cnpg.io/instanceRole": "primary",
+          "cnpg.io/podRole": "instance",
+          "role": "primary"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Cluster",
+            "name": "shop-db",
+            "uid": "eae94dc7-3a4c-45d6-a030-9800202f1bb2"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T10:01:11Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T10:01:11Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "postgres",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/postgresql@sha256:29ccdea6ff702e921c08d09eed7b076e763b65c7b4969ed540655478918fdc1d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T10:01:24Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-db-pitr-1",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "database",
+          "app.kubernetes.io/instance": "shop-db-pitr",
+          "app.kubernetes.io/managed-by": "cloudnative-pg",
+          "app.kubernetes.io/name": "postgresql",
+          "app.kubernetes.io/version": "18",
+          "cnpg.io/cluster": "shop-db-pitr",
+          "cnpg.io/instanceName": "shop-db-pitr-1",
+          "cnpg.io/instanceRole": "primary",
+          "cnpg.io/podRole": "instance",
+          "role": "primary"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Cluster",
+            "name": "shop-db-pitr",
+            "uid": "3a7e094f-b116-47fd-86d8-4a1d67f5dfa2"
+          }
+        ],
+        "creationTimestamp": "2026-12-01T14:33:28Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-01T14:33:28Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "postgres",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/postgresql@sha256:29ccdea6ff702e921c08d09eed7b076e763b65c7b4969ed540655478918fdc1d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-01T14:33:29Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "server-58bbc658fd-pc7x5",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/component": "server",
+          "app.kubernetes.io/name": "keeper",
+          "pod-template-hash": "58bbc658fd"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "server-58bbc658fd",
+            "uid": "cd9e20a0-4c57-4e25-a983-d6811674de07"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T18:20:41Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-05T18:20:41Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "server",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/keeper-staging-server@sha256:fd83a1d0baaa9b393d40882246256af825a9a36bf6e129223187d2812fd71b3d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-05T18:20:45Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-db-1",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/component": "database",
+          "app.kubernetes.io/instance": "keeper-db",
+          "app.kubernetes.io/managed-by": "cloudnative-pg",
+          "app.kubernetes.io/name": "postgresql",
+          "app.kubernetes.io/version": "18",
+          "cnpg.io/cluster": "keeper-db",
+          "cnpg.io/instanceName": "keeper-db-1",
+          "cnpg.io/instanceRole": "primary",
+          "cnpg.io/podRole": "instance",
+          "role": "primary"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "postgresql.cnpg.io/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Cluster",
+            "name": "keeper-db",
+            "uid": "4d3b4cd7-051c-4d51-bf42-100d821ca0ea"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T14:04:20Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-05T14:04:20Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "postgres",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/cloudnative-pg/postgresql@sha256:29ccdea6ff702e921c08d09eed7b076e763b65c7b4969ed540655478918fdc1d",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-05T14:04:23Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-operator-69ccfd996d-gz5h2",
+        "namespace": "keeper-system",
+        "labels": {
+          "app.kubernetes.io/name": "keeper-operator",
+          "pod-template-hash": "69ccfd996d"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "apps/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "ReplicaSet",
+            "name": "keeper-operator-69ccfd996d",
+            "uid": "ff8839ce-4c58-49ce-b4e4-3a10b4a0c987"
+          }
+        ],
+        "creationTimestamp": "2026-12-02T12:09:07Z"
+      },
+      "spec": {
+        "nodeName": "demo-1"
+      },
+      "status": {
+        "phase": "Running",
+        "startTime": "2026-12-02T12:09:07Z",
+        "reason": null,
+        "message": null,
+        "containerStatuses": [
+          {
+            "name": "manager",
+            "ready": true,
+            "restartCount": 0,
+            "imageID": "ghcr.io/example/keeper-operator@sha256:50d28b755375a3e39090b8b24b8a8670f88a1b897fabe4216fb8c6beb9f062a7",
+            "state": {
+              "running": {
+                "startedAt": "2026-12-02T12:09:12Z"
+              }
+            },
+            "lastState": {}
+          }
+        ]
+      }
+    }
+  ]
+}

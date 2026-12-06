@@ -1,0 +1,118 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "nightly",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "backupOwnerReference": "self",
+        "cluster": {
+          "name": "market-db"
+        },
+        "immediate": true,
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        },
+        "schedule": "0 0 3 * * *"
+      },
+      "status": {
+        "lastCheckTime": "2026-12-05T03:00:00Z",
+        "lastScheduleTime": "2026-12-05T03:00:00Z",
+        "nextScheduleTime": "2026-12-06T03:00:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T09:58:07Z"
+      },
+      "spec": {
+        "backupOwnerReference": "self",
+        "cluster": {
+          "name": "shop-db"
+        },
+        "immediate": true,
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        },
+        "schedule": "0 0 3 * * *"
+      },
+      "status": {
+        "lastCheckTime": "2026-12-05T03:00:00Z",
+        "lastScheduleTime": "2026-12-05T03:00:00Z",
+        "nextScheduleTime": "2026-12-06T03:00:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T09:58:07Z"
+      },
+      "spec": {
+        "backupOwnerReference": "self",
+        "cluster": {
+          "name": "shop-db"
+        },
+        "immediate": true,
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        },
+        "schedule": "0 0 3 * * *"
+      },
+      "status": {
+        "lastCheckTime": "2026-12-05T03:00:00Z",
+        "lastScheduleTime": "2026-12-05T03:00:00Z",
+        "nextScheduleTime": "2026-12-06T03:00:00Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "nightly",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T14:04:10Z"
+      },
+      "spec": {
+        "backupOwnerReference": "self",
+        "cluster": {
+          "name": "keeper-db"
+        },
+        "immediate": true,
+        "method": "plugin",
+        "pluginConfiguration": {
+          "name": "barman-cloud.cloudnative-pg.io"
+        },
+        "schedule": "0 0 3 * * *"
+      },
+      "status": {
+        "lastCheckTime": "2026-12-05T14:04:10Z",
+        "lastScheduleTime": "2026-12-05T14:04:10Z",
+        "nextScheduleTime": "2026-12-06T03:00:00Z"
+      }
+    }
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "kubernetes.io/metadata.name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "cert-manager",
+        "labels": {
+          "kubernetes.io/metadata.name": "cert-manager",
+          "kustomize.toolkit.fluxcd.io/name": "platform-secrets",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:54:15Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "cnpg-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "cnpg-system",
+          "kustomize.toolkit.fluxcd.io/name": "platform",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:07:45Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "default",
+        "labels": {
+          "kubernetes.io/metadata.name": "default"
+        },
+        "creationTimestamp": "2026-11-28T13:20:42Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "external-dns",
+        "labels": {
+          "kubernetes.io/metadata.name": "external-dns",
+          "kustomize.toolkit.fluxcd.io/name": "platform-secrets",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:54:15Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "flux-system",
+        "labels": {
+          "app.kubernetes.io/instance": "flux-system",
+          "app.kubernetes.io/part-of": "flux",
+          "app.kubernetes.io/version": "v2.10.1",
+          "kubernetes.io/metadata.name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/name": "flux-system",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system",
+          "pod-security.kubernetes.io/warn": "restricted",
+          "pod-security.kubernetes.io/warn-version": "latest"
+        },
+        "creationTimestamp": "2026-11-28T13:36:27Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog",
+          "kubernetes.io/metadata.name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:01:56Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "hello",
+        "labels": {
+          "kubernetes.io/metadata.name": "hello",
+          "kustomize.toolkit.fluxcd.io/name": "hello",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:55:45Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "sandbox-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "sandbox-system",
+          "kustomize.toolkit.fluxcd.io/name": "sandbox",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T17:26:11Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-node-lease",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-node-lease"
+        },
+        "creationTimestamp": "2026-11-28T13:20:42Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-public",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-public"
+        },
+        "creationTimestamp": "2026-11-28T13:20:42Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "kube-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "kube-system"
+        },
+        "creationTimestamp": "2026-11-28T13:20:42Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "monitoring",
+        "labels": {
+          "kubernetes.io/metadata.name": "monitoring",
+          "kustomize.toolkit.fluxcd.io/name": "platform-secrets",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T21:56:59Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-production",
+        "labels": {
+          "kubernetes.io/metadata.name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "shop-staging",
+        "labels": {
+          "kubernetes.io/metadata.name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:08:17Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "kubernetes.io/metadata.name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T14:04:09Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keeper-system",
+        "labels": {
+          "kubernetes.io/metadata.name": "keeper-system",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-operator",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-28T14:01:02Z"
+      }
+    }
+  ]
+}

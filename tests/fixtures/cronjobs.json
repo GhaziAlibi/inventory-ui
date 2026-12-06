@@ -1,0 +1,149 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "volume-backup",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "45 3 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-05T03:45:00Z",
+        "lastSuccessfulTime": "2026-12-05T03:45:15Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "database-backup",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog",
+          "kustomize.toolkit.fluxcd.io/name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:01:56Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "15 */6 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-05T18:15:00Z",
+        "lastSuccessfulTime": "2026-12-05T18:15:19Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "volume-backup",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog",
+          "kustomize.toolkit.fluxcd.io/name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:01:56Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "45 3 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-05T03:45:00Z",
+        "lastSuccessfulTime": "2026-12-05T03:45:15Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T10:04:58Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "30 3 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-05T03:30:00Z",
+        "lastSuccessfulTime": "2026-12-05T03:30:03Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T10:04:58Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "30 3 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {
+        "lastScheduleTime": "2026-12-05T03:30:00Z",
+        "lastSuccessfulTime": "2026-12-05T03:30:03Z"
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T14:04:09Z"
+      },
+      "spec": {
+        "concurrencyPolicy": "Forbid",
+        "failedJobsHistoryLimit": 3,
+        "jobTemplate": null,
+        "schedule": "30 3 * * *",
+        "successfulJobsHistoryLimit": 1,
+        "suspend": false,
+        "template": null
+      },
+      "status": {}
+    }
+  ]
+}

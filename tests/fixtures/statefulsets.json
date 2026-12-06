@@ -1,0 +1,220 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "blog-mysql",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog",
+          "app.kubernetes.io/part-of": "blog",
+          "kustomize.toolkit.fluxcd.io/name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:08:17Z"
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "mysql",
+                "image": "docker.io/library/mysql:8.4.11@sha256:a65bda56274c33429e22b29a4fb6625528a73feb12c88b6f6e4b3f628b927e3c"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "alertmanager-kps-alertmanager",
+        "namespace": "monitoring",
+        "labels": {
+          "alertmanager": "kps-alertmanager",
+          "app": "kube-prometheus-stack-alertmanager",
+          "app.kubernetes.io/instance": "kps-alertmanager",
+          "app.kubernetes.io/managed-by": "prometheus-operator",
+          "app.kubernetes.io/name": "alertmanager",
+          "app.kubernetes.io/part-of": "kube-prometheus-stack",
+          "app.kubernetes.io/version": "93.3.1",
+          "chart": "kube-prometheus-stack-93.3.1",
+          "helm.toolkit.fluxcd.io/name": "kube-prometheus-stack",
+          "helm.toolkit.fluxcd.io/namespace": "monitoring",
+          "heritage": "Helm",
+          "managed-by": "prometheus-operator",
+          "release": "kube-prometheus-stack"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "monitoring.coreos.com/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Alertmanager",
+            "name": "kps-alertmanager",
+            "uid": "40963fce-49fe-42ea-8233-0f37fbb6b9bb"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:25Z"
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "alertmanager",
+                "image": "quay.io/prometheus/alertmanager:v0.35.0"
+              },
+              {
+                "name": "config-reloader",
+                "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "loki",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/component": "single-binary",
+          "app.kubernetes.io/instance": "loki",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "loki",
+          "app.kubernetes.io/part-of": "memberlist",
+          "app.kubernetes.io/version": "3.6.11",
+          "helm.sh/chart": "loki-7.6.0",
+          "helm.toolkit.fluxcd.io/name": "loki",
+          "helm.toolkit.fluxcd.io/namespace": "monitoring"
+        },
+        "creationTimestamp": "2026-11-30T21:57:04Z"
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "loki",
+                "image": "docker.io/grafana/loki:3.6.11"
+              },
+              {
+                "name": "loki-sc-rules",
+                "image": "docker.io/kiwigrid/k8s-sidecar:2.5.0"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "prometheus-kps-prometheus",
+        "namespace": "monitoring",
+        "labels": {
+          "app": "kube-prometheus-stack-prometheus",
+          "app.kubernetes.io/instance": "kps-prometheus",
+          "app.kubernetes.io/managed-by": "prometheus-operator",
+          "app.kubernetes.io/name": "prometheus",
+          "app.kubernetes.io/part-of": "kube-prometheus-stack",
+          "app.kubernetes.io/version": "93.3.1",
+          "chart": "kube-prometheus-stack-93.3.1",
+          "helm.toolkit.fluxcd.io/name": "kube-prometheus-stack",
+          "helm.toolkit.fluxcd.io/namespace": "monitoring",
+          "heritage": "Helm",
+          "managed-by": "prometheus-operator",
+          "operator.prometheus.io/mode": "server",
+          "operator.prometheus.io/name": "kps-prometheus",
+          "operator.prometheus.io/shard": "0",
+          "prometheus": "kps-prometheus",
+          "release": "kube-prometheus-stack"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "monitoring.coreos.com/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "Prometheus",
+            "name": "kps-prometheus",
+            "uid": "16626e80-c230-4338-9a99-f6bda2b083d2"
+          }
+        ],
+        "creationTimestamp": "2026-11-30T21:57:25Z"
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "prometheus",
+                "image": "quay.io/prometheus/prometheus:v3.16.0-distroless"
+              },
+              {
+                "name": "config-reloader",
+                "image": "quay.io/prometheus-operator/prometheus-config-reloader:v0.95.2"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1
+      }
+    },
+    {
+      "metadata": {
+        "name": "tempo",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "tempo",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "tempo",
+          "app.kubernetes.io/version": "3.1.1",
+          "helm.sh/chart": "tempo-3.2.1",
+          "helm.toolkit.fluxcd.io/name": "tempo",
+          "helm.toolkit.fluxcd.io/namespace": "monitoring"
+        },
+        "creationTimestamp": "2026-11-30T21:58:34Z"
+      },
+      "spec": {
+        "replicas": 1,
+        "template": {
+          "spec": {
+            "containers": [
+              {
+                "name": "tempo",
+                "image": "docker.io/grafana/tempo:3.1.1"
+              }
+            ]
+          }
+        }
+      },
+      "status": {
+        "replicas": 1,
+        "readyReplicas": 1,
+        "updatedReplicas": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "volume-backup-29940705",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "CronJob",
+            "name": "volume-backup",
+            "uid": "88771819-6ed7-460e-b4e4-e6a8b2a7bb97"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:45:00Z"
+      },
+      "spec": {
+        "backoffLimit": 2
+      },
+      "status": {
+        "completionTime": "2026-12-05T03:45:15Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-05T03:45:15Z",
+            "lastTransitionTime": "2026-12-05T03:45:15Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-12-05T03:45:15Z",
+            "lastTransitionTime": "2026-12-05T03:45:15Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-05T03:45:00Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "database-backup-29941575",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "CronJob",
+            "name": "database-backup",
+            "uid": "72b946ac-6266-48c0-8639-9482851d1027"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T18:15:00Z"
+      },
+      "spec": {
+        "backoffLimit": 2
+      },
+      "status": {
+        "completionTime": "2026-12-05T18:15:19Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-05T18:15:19Z",
+            "lastTransitionTime": "2026-12-05T18:15:19Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-12-05T18:15:20Z",
+            "lastTransitionTime": "2026-12-05T18:15:20Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-05T18:15:00Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "volume-backup-29940705",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "CronJob",
+            "name": "volume-backup",
+            "uid": "688d09cf-64b5-40fb-ade5-1b52259e8f88"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:45:00Z"
+      },
+      "spec": {
+        "backoffLimit": 2
+      },
+      "status": {
+        "completionTime": "2026-12-05T03:45:15Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-05T03:45:15Z",
+            "lastTransitionTime": "2026-12-05T03:45:15Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-12-05T03:45:15Z",
+            "lastTransitionTime": "2026-12-05T03:45:15Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-05T03:45:00Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-gateway-api-crd",
+        "namespace": "kube-system",
+        "labels": {
+          "helmcharts.helm.cattle.io/chart": "gateway-api-crd",
+          "objectset.rio.cattle.io/hash": "db59b79a3bbaf3799fdffe41ac8b596e045bb2fb"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "helm.cattle.io/v1",
+            "blockOwnerDeletion": false,
+            "controller": false,
+            "kind": "HelmChart",
+            "name": "gateway-api-crd",
+            "uid": "0b275610-b9ea-45e6-9c42-3a5e104aec58"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:48Z"
+      },
+      "spec": {
+        "backoffLimit": 1000
+      },
+      "status": {
+        "completionTime": "2026-11-28T13:21:02Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-11-28T13:20:51Z",
+            "lastTransitionTime": "2026-11-28T13:20:51Z",
+            "message": "Job resumed",
+            "reason": "JobResumed",
+            "status": "False",
+            "type": "Suspended"
+          },
+          {
+            "lastProbeTime": "2026-11-28T13:21:02Z",
+            "lastTransitionTime": "2026-11-28T13:21:02Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-11-28T13:21:02Z",
+            "lastTransitionTime": "2026-11-28T13:21:02Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-11-28T13:20:51Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik",
+        "namespace": "kube-system",
+        "labels": {
+          "helmcharts.helm.cattle.io/chart": "traefik",
+          "objectset.rio.cattle.io/hash": "11bc66a70df28f8a82a1c5f21d35a6d861de2c0a"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "helm.cattle.io/v1",
+            "blockOwnerDeletion": false,
+            "controller": false,
+            "kind": "HelmChart",
+            "name": "traefik",
+            "uid": "f00b56f5-115f-4258-9b7a-7e2dd3ff865c"
+          }
+        ],
+        "creationTimestamp": "2026-11-29T23:18:32Z"
+      },
+      "spec": {
+        "backoffLimit": 1000
+      },
+      "status": {
+        "completionTime": "2026-11-29T23:18:37Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-11-29T23:18:32Z",
+            "lastTransitionTime": "2026-11-29T23:18:32Z",
+            "message": "Job resumed",
+            "reason": "JobResumed",
+            "status": "False",
+            "type": "Suspended"
+          },
+          {
+            "lastProbeTime": "2026-11-29T23:18:37Z",
+            "lastTransitionTime": "2026-11-29T23:18:37Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-11-29T23:18:37Z",
+            "lastTransitionTime": "2026-11-29T23:18:37Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-11-29T23:18:32Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "helm-install-traefik-crd",
+        "namespace": "kube-system",
+        "labels": {
+          "helmcharts.helm.cattle.io/chart": "traefik-crd",
+          "objectset.rio.cattle.io/hash": "6ff69ca1af6b9e11888b9920ce7bf6224dea551a"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "helm.cattle.io/v1",
+            "blockOwnerDeletion": false,
+            "controller": false,
+            "kind": "HelmChart",
+            "name": "traefik-crd",
+            "uid": "9b413649-59a5-48ed-9627-75c5964c7c13"
+          }
+        ],
+        "creationTimestamp": "2026-11-28T13:20:49Z"
+      },
+      "spec": {
+        "backoffLimit": 1000
+      },
+      "status": {
+        "completionTime": "2026-11-28T13:21:02Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-11-28T13:20:51Z",
+            "lastTransitionTime": "2026-11-28T13:20:51Z",
+            "message": "Job resumed",
+            "reason": "JobResumed",
+            "status": "False",
+            "type": "Suspended"
+          },
+          {
+            "lastProbeTime": "2026-11-28T13:21:02Z",
+            "lastTransitionTime": "2026-11-28T13:21:02Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-11-28T13:21:02Z",
+            "lastTransitionTime": "2026-11-28T13:21:02Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-11-28T13:20:51Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup-29940690",
+        "namespace": "shop-production",
+        "labels": {
+          "app.kubernetes.io/component": "keys-backup",
+          "app.kubernetes.io/name": "shop",
+          "batch.kubernetes.io/controller-uid": "f0c7674c-54df-44c5-a422-7ca0bf72c4cb",
+          "batch.kubernetes.io/job-name": "keys-backup-29940690",
+          "controller-uid": "f0c7674c-54df-44c5-a422-7ca0bf72c4cb",
+          "job-name": "keys-backup-29940690"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "CronJob",
+            "name": "keys-backup",
+            "uid": "07285551-c951-4e68-bec9-a1723efc5326"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:30:00Z"
+      },
+      "spec": {
+        "backoffLimit": 2
+      },
+      "status": {
+        "completionTime": "2026-12-05T03:30:03Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-05T03:30:03Z",
+            "lastTransitionTime": "2026-12-05T03:30:03Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-12-05T03:30:03Z",
+            "lastTransitionTime": "2026-12-05T03:30:03Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-05T03:30:00Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    },
+    {
+      "metadata": {
+        "name": "keys-backup-29940690",
+        "namespace": "shop-staging",
+        "labels": {
+          "app.kubernetes.io/component": "keys-backup",
+          "app.kubernetes.io/name": "shop",
+          "batch.kubernetes.io/controller-uid": "01efc329-0da8-4877-8091-d985bfc67c35",
+          "batch.kubernetes.io/job-name": "keys-backup-29940690",
+          "controller-uid": "01efc329-0da8-4877-8091-d985bfc67c35",
+          "job-name": "keys-backup-29940690"
+        },
+        "ownerReferences": [
+          {
+            "apiVersion": "batch/v1",
+            "blockOwnerDeletion": true,
+            "controller": true,
+            "kind": "CronJob",
+            "name": "keys-backup",
+            "uid": "c1392771-5cc8-4502-befa-08ddf75dd6e6"
+          }
+        ],
+        "creationTimestamp": "2026-12-05T03:30:00Z"
+      },
+      "spec": {
+        "backoffLimit": 2
+      },
+      "status": {
+        "completionTime": "2026-12-05T03:30:03Z",
+        "conditions": [
+          {
+            "lastProbeTime": "2026-12-05T03:30:03Z",
+            "lastTransitionTime": "2026-12-05T03:30:03Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "SuccessCriteriaMet"
+          },
+          {
+            "lastProbeTime": "2026-12-05T03:30:03Z",
+            "lastTransitionTime": "2026-12-05T03:30:03Z",
+            "message": "Reached expected number of succeeded pods",
+            "reason": "CompletionsReached",
+            "status": "True",
+            "type": "Complete"
+          }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-05T03:30:00Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+      }
+    }
+  ]
+}

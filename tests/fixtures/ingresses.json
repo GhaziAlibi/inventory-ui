@@ -1,0 +1,667 @@
+{
+  "items": [
+    {
+      "metadata": {
+        "name": "app",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "car.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "car.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-auth",
+        "namespace": "market-staging",
+        "labels": {
+          "app.kubernetes.io/name": "market",
+          "kustomize.toolkit.fluxcd.io/name": "market-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T20:17:08Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "car.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/api/login",
+                  "pathType": "Exact"
+                },
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/api/register",
+                  "pathType": "Exact"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "car.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "blog",
+        "namespace": "blog-production",
+        "labels": {
+          "app.kubernetes.io/name": "blog",
+          "kustomize.toolkit.fluxcd.io/name": "blog-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-01T18:01:56Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "blog.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "blog",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "blog.example.com"
+            ],
+            "secretName": "blog-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "grafana",
+        "namespace": "monitoring",
+        "labels": {
+          "app.kubernetes.io/instance": "kube-prometheus-stack",
+          "app.kubernetes.io/managed-by": "Helm",
+          "app.kubernetes.io/name": "grafana",
+          "app.kubernetes.io/version": "13.3.1",
+          "helm.sh/chart": "grafana-14.4.2",
+          "helm.toolkit.fluxcd.io/name": "kube-prometheus-stack",
+          "helm.toolkit.fluxcd.io/namespace": "monitoring"
+        },
+        "creationTimestamp": "2026-11-30T21:57:22Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "monitor.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "grafana",
+                      "port": {
+                        "number": 80
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "monitor.example.com"
+            ],
+            "secretName": "grafana-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "telemetry",
+        "namespace": "monitoring",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "platform",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T23:10:43Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "telemetry.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "alloy",
+                      "port": {
+                        "name": "faro"
+                      }
+                    }
+                  },
+                  "path": "/collect",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "telemetry.example.com"
+            ],
+            "secretName": "telemetry-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "shop.example.com",
+              "www.shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-auth",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/api/auth/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-private",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/ops/",
+                  "pathType": "Prefix"
+                },
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/metrics",
+                  "pathType": "Exact"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-www",
+        "namespace": "shop-production",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-production",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-30T12:02:46Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "www.shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "www.shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:08:17Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "staging.shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "staging.shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-auth",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:08:17Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "staging.shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/api/auth/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "staging.shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "app-private",
+        "namespace": "shop-staging",
+        "labels": {
+          "kustomize.toolkit.fluxcd.io/name": "shop-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-11-29T21:08:17Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "staging.shop.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/ops/",
+                  "pathType": "Prefix"
+                },
+                {
+                  "backend": {
+                    "service": {
+                      "name": "app",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/metrics",
+                  "pathType": "Exact"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "staging.shop.example.com"
+            ],
+            "secretName": "app-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "api-host",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T17:03:37Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "api-staging.keeper.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "server",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "api-staging.keeper.example.com"
+            ],
+            "secretName": "keeper-api-tls"
+          }
+        ]
+      },
+      "status": {}
+    },
+    {
+      "metadata": {
+        "name": "api-host-private",
+        "namespace": "keeper-staging",
+        "labels": {
+          "app.kubernetes.io/name": "keeper",
+          "kustomize.toolkit.fluxcd.io/name": "keeper-staging",
+          "kustomize.toolkit.fluxcd.io/namespace": "flux-system"
+        },
+        "creationTimestamp": "2026-12-05T17:03:37Z"
+      },
+      "spec": {
+        "ingressClassName": "traefik",
+        "rules": [
+          {
+            "host": "api-staging.keeper.example.com",
+            "http": {
+              "paths": [
+                {
+                  "backend": {
+                    "service": {
+                      "name": "server",
+                      "port": {
+                        "name": "http"
+                      }
+                    }
+                  },
+                  "path": "/ops/",
+                  "pathType": "Prefix"
+                }
+              ]
+            }
+          }
+        ],
+        "tls": [
+          {
+            "hosts": [
+              "api-staging.keeper.example.com"
+            ],
+            "secretName": "keeper-api-tls"
+          }
+        ]
+      },
+      "status": {}
+    }
+  ]
+}
