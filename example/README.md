@@ -1,28 +1,53 @@
 # Example inventory.md
 
-[`inventory.md`](inventory.md) describes a fictional cluster, `acme-1`, with two applications.
+[`inventory.md`](inventory.md) describes a fictional platform: two servers, a single-node K3s
+cluster `k3s-1` and five applications. All names, addresses and values are made up.
 This page shows how inventory-ui reads it.
 
 ## Structure
 
+The file follows one layout: shared infrastructure first, one section per application, open
+items last.
+
 ```markdown
-# Acme platform                       ← title of the docs page (default "Inventory")
+# Inventory                                ← title of the docs page (default "Inventory")
 
-Text before the first ## …            ← introduction, shown on /docs
+Real values for the machines …              ← introduction, shown on /docs
 
-## Servers                            ← a section: everything up to the next ##
-### acme-1                            ← sub-headings stay inside their section
+## Servers                                 ← a section: everything up to the next ##
+### `edge-1`                               ← sub-headings stay inside their section
+### `k3s-1`
+#### Cluster components
 
-## Shop (STAGING and PRODUCTION)      ← "Shop" is the name, the text in parentheses shows under it
-<!-- app: shop -->                    ← first line: this section belongs to application "shop"
+## Secrets manager: workspace `platform` (used by the cluster and CI)
+## Cloudflare: zone `example.com`
+## Cloudflare: zone `example.net`
+## Cloudflare: account
+## GitHub
 
-## Blog: third-party image (PRODUCTION only)
-<!-- app: blog -->                    ← the name is the text before ":", here "Blog"
+## Shop (STAGING and PRODUCTION)           ← "Shop" is the name, the text in parentheses shows under it
+<!-- app: shop -->                         ← first line: this section belongs to application "shop"
+
+## Blog (third-party, PRODUCTION only)
+<!-- app: blog -->
+
+## Market (STAGING only)
+<!-- app: market -->
+
+## Secrets manager (STAGING only on the cluster)
+<!-- app: secrets -->
+
+## Inventory UI (PRODUCTION)
+<!-- app: inventory -->
 
 ## Open items
-- [ ] Add a second node               ← counted as an open item
-- [x] Pin every image by digest       ← done, not counted
+- [ ] Backups for `edge-1`.                ← counted as an open item
+- [x] Pin every image by digest.           ← done, not counted
 ```
+
+Each application section starts with a `State:` line when it is not simply live, then a table of
+`Item | Value` rows: repository, image, hosts, namespace and Flux Kustomization, database,
+secrets, backups, restore test, monitoring.
 
 ## Rules
 
@@ -42,8 +67,8 @@ Text before the first ## …            ← introduction, shown on /docs
 | Part of the file | Page |
 |---|---|
 | Title and introduction | `/docs`, above the list of every section |
-| Application section (`shop`, `blog`) | `/apps/shop`, `/apps/blog`, below the live STAGING and PRODUCTION state |
-| Other section (`Servers`, `DNS: example.com`, `Backups`, `Open items`) | `/docs/<slug>`, e.g. `/docs/dns-example-com` |
+| Application section (`shop`, `blog`, `market`, `secrets`, `inventory`) | `/apps/<id>`, below the live STAGING and PRODUCTION state |
+| Other section (`Servers`, `Cloudflare: zone …`, `GitHub`, `Open items`, …) | `/docs/<slug>`, e.g. `/docs/github` |
 
 An application marked in the file shows on the overview even before its namespaces exist.
 Namespaces that belong to no application show on `/platform`.
