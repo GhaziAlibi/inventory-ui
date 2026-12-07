@@ -86,7 +86,7 @@ minimum TLS 1.2. Managed by OpenTofu.
 | This repository | `example/infra` (private) |
 | Cluster GitOps repository | `example/cluster-config` (private), Flux path `clusters/demo-1` |
 | `cluster-config` workflow | `tofu.yml`: PR → plan, `main` → apply |
-| Release actions | `publish-image`, `release-bot-token`, `promote`, pinned by commit SHA |
+| Release actions | `publish-image`, `promote` and the secrets manager's `github-app-token`, pinned by commit SHA |
 | Release GitHub App | `demo-1-release`, installed only on `example/cluster-config`; opens the deploy pull requests of every app |
 | Monitoring | Grafana `https://monitor.example.com` behind Cloudflare Access; logs, metrics and traces kept 14 days; alerts to chat |
 

@@ -7,7 +7,7 @@
 # Base image pinned by digest (tag kept for readability).
 FROM rust:1.99-alpine@sha256:44819b27be4c97b0e4d7203bd2e02c4820f97700211b6a37fb4c246a2de59383 AS build
 
-# cargo-auditable records the crates in the binary, so image scanners (Trivy in CI) can check them
+# cargo-auditable records the crates in the binary, so image scanners (Grype in CI) can check them
 RUN cargo install cargo-auditable@0.7.8 --locked
 
 WORKDIR /src
